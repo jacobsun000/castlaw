@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #17201e;
+  --color-paper: #f4f0e7;
+  --color-cinnabar: #9f312b;
+  --color-antique-gold: #b69255;
+  --color-rule: #d8d0c1;
+  --color-muted-ink: #746f65;
+  --font-display: Georgia, "Noto Serif SC", serif;
+}
+
+@layer base {
+  * { @apply box-border; }
+  body { @apply m-0 bg-[#e7e2d8] text-ink font-sans; }
+  button { font: inherit; }
+}
+
+@layer components {
+  .game-shell {
+    @apply min-h-screen pb-8;
+    background: radial-gradient(circle at 50% 0, #faf8f2 0, #eeeae1 40%, #e2ddd2 100%);
+  }
+
+  .topbar { @apply flex h-[76px] items-center justify-between border-b border-[#ccc4b6] bg-[#faf8f3db] px-[3.5vw] shadow-[0_2px_18px_#332b2010]; }
+  .brand { @apply flex items-center gap-3; }
+  .brand-mark { @apply grid size-11 place-items-center rounded-sm bg-cinnabar font-display text-[25px] font-bold text-[#f8ead0] shadow-[inset_0_0_0_3px_#f1d7aa55]; }
+  .brand h1 { @apply m-0 font-display text-[22px] font-bold tracking-[.2em]; }
+  .brand p { @apply mt-1 mb-0 text-[9px] tracking-[.18em] text-muted-ink; }
+  .turn-pill { @apply flex items-center gap-2.5 rounded-sm border border-rule bg-[#fffaf2] px-6 py-2 shadow-[0_4px_12px_#362e2511]; }
+  .turn-dot { @apply size-[11px] rounded-full shadow-[0_0_0_3px_#ccc]; }
+  .turn-dot.white { @apply bg-[#faf7ee]; }
+  .turn-dot.black { @apply bg-[#252b29]; }
+  .turn-pill div { @apply grid; }
+  .turn-pill small { @apply text-[10px] text-muted-ink; }
+  .turn-pill strong { @apply mt-0.5 text-[13px]; }
+  .header-actions { @apply flex gap-2; }
+  .header-actions button, .pass { @apply cursor-pointer border border-rule bg-[#faf8f2] px-3.5 py-2 text-[#4d4a44] transition-colors hover:border-[#927751] hover:text-[#6f3f2b]; }
+
+  .scorebar { @apply mx-auto mt-[18px] mb-3 grid max-w-[1180px] grid-cols-[1fr_auto_1fr] items-center; }
+  .player-card { @apply flex items-center gap-3 border-b-2 border-transparent px-[18px] py-2.5 opacity-70; }
+  .player-card.black { @apply flex-row-reverse justify-start; }
+  .player-card.active { @apply border-cinnabar opacity-100; }
+  .avatar { @apply grid size-[37px] place-items-center rounded-full border-2 border-[#bab09f] bg-[#f9f4e9] font-display text-sm font-bold; }
+  .black .avatar { @apply border-[#111] bg-[#25302d] text-[#f4e9d2]; }
+  .player-card > div:nth-child(2) { @apply grid; }
+  .player-card small { @apply mt-0.5 text-[10px] text-muted-ink; }
+  .resources { @apply ml-auto! flex! gap-[7px]!; }
+  .black .resources { @apply mr-auto! ml-0!; }
+  .resources span { @apply rounded-sm bg-[#ddd7cb] px-[7px] py-[5px] text-[11px]; }
+  .score-center { @apply flex items-center gap-[18px]; }
+  .score-center > span { @apply font-display text-[31px] font-bold; }
+  .score-center i { @apply text-center text-[9px] leading-[1.4] not-italic tracking-[.1em] text-muted-ink; }
+  .score-center b { @apply text-sm text-cinnabar; }
+
+  .workspace { @apply mx-auto grid max-w-[1280px] grid-cols-[230px_minmax(470px,650px)_250px] items-start gap-6 px-[18px]; }
+  .panel { @apply border border-[#d1c9ba] bg-[#f8f5ee] shadow-[0_8px_24px_#2c271f13]; }
+  .panel-title { @apply flex h-[45px] items-center justify-between border-b border-rule px-3.5 font-display text-[13px] font-bold tracking-[.1em]; }
+  .panel-title em { @apply font-sans text-[10px] font-normal not-italic text-muted-ink; }
+  .laws-panel { @apply min-h-[530px]; }
+  .law-list { @apply min-h-[390px] p-2.5; }
+  .empty { @apply pt-[75px] text-center text-muted-ink; }
+  .empty div { @apply mx-auto grid size-[54px] rotate-45 place-items-center border border-[#bcb29f] font-display text-[22px]; }
+  .empty p { @apply mt-7 mb-2 font-display text-sm font-bold; }
+  .empty small { @apply text-[10px] leading-[1.7]; }
+  .rune-key { @apply border-t border-rule p-3; }
+  .rune-key > span { @apply text-[9px] tracking-[.1em] text-muted-ink; }
+  .rune-key div { @apply mt-2 grid grid-cols-4 gap-[5px]; }
+  .rune-key button { @apply h-7 border border-[#d4cbbb] bg-[#eee8dc] text-[#4e4a43]; }
+  .law-card { @apply mb-[9px] border border-[#cfc5b4] bg-[#fffdf7]; }
+  .law-card > div { @apply flex items-center gap-1.5 border-b border-[#e1dbcf] px-[9px] py-2; }
+  .law-card b { @apply font-display text-[11px] font-bold; }
+  .law-card span { @apply text-[8px] text-muted-ink; }
+  .law-card em { @apply ml-auto bg-[#ded8cc] px-[5px] py-[3px] font-sans text-[8px] font-normal not-italic; }
+  .law-card.active em { @apply bg-[#d6e2d6] text-[#3a6942]; }
+  .law-card h3 { @apply mx-2.5 mt-2.5 mb-[3px] font-display text-[17px] font-bold text-cinnabar; }
+  .law-card p { @apply mx-2.5 mt-0 mb-[9px] text-[10px] text-[#686259]; }
+  .law-card details { @apply mx-2.5 mb-2 border-t border-[#e7e1d7] pt-1.5 text-[9px]; }
+  .law-card summary { @apply cursor-pointer text-muted-ink; }
+  .law-card details div { @apply mt-1.5 grid grid-cols-[42px_1fr] gap-1.5 leading-relaxed; }
+  .law-card details b { @apply text-[9px]; }
+  .law-card details .example-yes b { @apply text-[#46704d]; }
+  .law-card details .example-no b { @apply text-cinnabar; }
+  .law-card footer { @apply flex justify-between border-t border-[#e7e1d7] px-[9px] py-1.5; }
+
+  .board-area { @apply text-center; }
+  .opponent-edge, .player-edge { @apply mt-0.5 mb-2 text-[9px] tracking-[.16em] text-[#7d766a]; }
+  .player-edge { @apply mt-2 mb-1 text-[#8c312d]; }
+  .board-wrap { @apply flex gap-[9px]; }
+  .row-labels { @apply grid w-3.5 grid-rows-7 font-display text-[10px] text-[#81796c]; }
+  .row-labels span { @apply grid place-items-center; }
+  .board { @apply grid aspect-square w-full max-w-[630px] grid-cols-7 border-[7px] border-[#68543c] bg-[#bd9d70] shadow-[0_12px_30px_#3127193d,inset_0_0_25px_#0004] outline outline-1 outline-[#3d3228]; }
+  .cell { @apply relative grid cursor-pointer place-items-center border-0 p-0 hover:brightness-105; }
+  .cell.light { @apply bg-[#c8aa7b]; }
+  .cell.dark { @apply bg-[#b69465]; }
+  .cell::after { @apply pointer-events-none absolute inset-0 border border-[#735d3b25] content-['']; }
+  .cell.legal::before { @apply absolute size-[15%] rounded-full bg-[#563d23aa] content-['']; }
+  .cell.selected { @apply shadow-[inset_0_0_0_4px_#a83730]; }
+  .col-labels { @apply ml-[23px] grid grid-cols-7 font-display text-[10px] text-[#81796c]; }
+  .hint { @apply mx-5 mt-[9px] h-[38px] border-l-[3px] border-[#a98a57] bg-[#ded8cc] p-2.5 text-[11px] text-[#605a51]; }
+  .hint.testing { @apply border-cinnabar bg-[#eadfd4]; }
+  .hint button { @apply float-right cursor-pointer border-0 bg-transparent text-[10px] text-cinnabar underline; }
+
+  .piece { @apply relative z-[2] grid size-[66%] place-items-center rounded-full border border-[#9b927f] text-[#403d38] shadow-[0_5px_8px_#2e261d66,inset_0_2px_4px_#fff8]; background: linear-gradient(145deg,#fffdf5,#d9d0bd); }
+  .piece::before { @apply absolute inset-[9%] rounded-full border border-[#726654] content-['']; }
+  .piece i { @apply font-display text-[clamp(10px,1.4vw,17px)] font-bold not-italic; }
+  .piece.black { @apply border-[#050807] text-[#e7dcc5] shadow-[0_5px_8px_#2e261d88,inset_0_2px_4px_#a9b4aa55]; background: linear-gradient(145deg,#46504c,#111817); }
+  .piece.frozen { @apply saturate-[.2] shadow-[0_0_0_3px_#9ad5e0,0_5px_8px_#2e261d66]; }
+  .piece b { @apply absolute -top-2 -right-[7px] text-[#d8f9ff] [text-shadow:0_1px_2px_#166070]; }
+  .seal { @apply z-[2] grid size-[62%] rotate-45 place-items-center border-2 border-[#704c20] shadow-[0_5px_8px_#37291577,inset_0_0_0_3px_#efd69855]; background: linear-gradient(145deg,#d5ae64,#8e642b); }
+  .seal i { @apply -rotate-45 font-display text-[clamp(9px,1.3vw,15px)] font-bold not-italic text-[#4e361e]; }
+
+  .right-column { @apply grid gap-[18px]; }
+  .actions { @apply pb-[13px]; }
+  .action { @apply mx-2.5 mt-2.5 flex w-[calc(100%-20px)] cursor-pointer items-center gap-[9px] border border-[#d4ccbd] bg-[#eee9df] p-[9px] text-left disabled:cursor-not-allowed disabled:opacity-40; }
+  .action.primary { @apply border-[#18201e] bg-[#24302d] text-[#f3eadb]; }
+  .action-icon { @apply grid size-[31px] place-items-center border border-[#a49276] font-display text-[17px] font-bold; }
+  .action > span:nth-child(2) { @apply grid; }
+  .action b { @apply text-xs; }
+  .action small { @apply mt-[3px] text-[8px] text-[#918a7e]; }
+  .action.primary small { @apply text-[#b8b1a4]; }
+  .action kbd { @apply ml-auto rounded-full bg-[#b28d50] px-1.5 py-[3px] text-[9px]; }
+  .pass { @apply mx-2.5 mt-2.5 w-[calc(100%-20px)] text-left text-[11px]; }
+  .pass:disabled { @apply cursor-not-allowed opacity-40; }
+  .pass span { @apply float-right; }
+  .activity { @apply min-h-[250px]; }
+  .log { @apply max-h-[290px] overflow-auto px-3 pt-[5px] pb-3; }
+  .log div { @apply relative border-b border-[#e2ddd3] py-2 pr-1 pl-[17px] text-[9px] leading-[1.4] text-[#625d54]; }
+  .log i { @apply absolute top-3 left-0.5 size-[5px] rotate-45 bg-[#a78d63]; }
+
+  .modal-backdrop { @apply fixed inset-0 z-20 grid place-items-center bg-[#111a] p-5; }
+  .modal { @apply w-full max-w-[520px] border border-[#8f806a] bg-[#f6f1e7] pb-[18px] shadow-[0_22px_70px_#0008]; }
+  .modal > header { @apply flex h-[55px] items-center justify-between border-b border-rule px-[18px]; }
+  .modal h2 { @apply font-display text-lg font-bold tracking-[.08em]; }
+  .modal > header button { @apply cursor-pointer border-0 bg-transparent text-[26px] text-[#777]; }
+  .form-grid { @apply grid grid-cols-2 gap-3.5 p-5; }
+  .form-grid label { @apply grid gap-1.5 text-[10px] text-[#625c52]; }
+  .form-grid select { @apply h-[38px] border border-[#cbbfad] bg-[#fffdf7] px-[9px]; }
+  .formula { @apply mx-5 mt-0 mb-4 bg-[#e3dcd0] p-[13px] text-center font-display text-sm; }
+  .formula b { @apply text-cinnabar; }
+  .formula.invalid { @apply border border-cinnabar bg-[#f3e4dc]; }
+  .formula small { @apply mt-2 block font-sans text-[10px] text-cinnabar; }
+  .repeal-choice { @apply mx-5 mb-4 grid gap-1.5 border border-cinnabar bg-[#f3e4dc] p-3 text-[10px] text-cinnabar; }
+  .repeal-choice select { @apply h-[38px] border border-[#cbbfad] bg-[#fffdf7] px-[9px] text-ink; }
+  .confirm { @apply mx-auto block cursor-pointer border-0 bg-[#8e2e29] px-[26px] py-[11px] text-[#fff6e9] disabled:cursor-not-allowed disabled:opacity-40; }
+  .modal-copy { @apply px-5 text-[11px] text-[#6b655c]; }
+  .test-list { @apply grid gap-2 px-5 py-2; }
+  .test-list button { @apply flex cursor-pointer items-center gap-3.5 border border-rule bg-[#fffdf8] p-3; }
+  .test-list span { @apply text-cinnabar; }
+  .test-list em { @apply ml-auto text-[10px] text-[#777]; }
+  .example-grid { @apply grid grid-cols-2 gap-3 px-5 py-2; }
+  .example-grid section { @apply border border-rule bg-[#fffdf8] p-3; }
+  .example-grid h3 { @apply mt-0 mb-2 font-display text-sm; }
+  .example-grid section:first-child h3, .example-grid section:first-child b { @apply text-[#46704d]; }
+  .example-grid section:last-child h3, .example-grid section:last-child b { @apply text-cinnabar; }
+  .example-grid p { @apply flex gap-2 border-t border-[#e7e1d7] py-2 text-[10px] leading-relaxed text-[#5f594f]; }
+  .rules { @apply px-[22px] py-[5px]; }
+  .rules p { @apply border-b border-[#ddd5c8] pb-[9px] text-xs leading-[1.7]; }
+  .winner { @apply fixed inset-0 z-30 grid place-items-center bg-[#101816dd]; }
+  .winner > div { @apply max-h-[92vh] w-full max-w-[680px] overflow-auto border-[5px] border-double border-[#9d865f] bg-[#f5efe3] px-[70px] py-[45px] text-center; }
+  .winner span { @apply text-[10px] tracking-[.3em] text-[#777]; }
+  .winner h2 { @apply m-3.5 font-display text-[38px] font-bold; }
+  .winner p { @apply font-display text-[25px]; }
+  .winner button { @apply cursor-pointer border-0 bg-cinnabar px-6 py-[11px] text-white; }
+  .reveal { @apply my-5 border-y border-rule py-3 text-left; }
+  .reveal h3 { @apply mt-2 mb-2 font-display text-xs tracking-wider; }
+  .definition-list { @apply grid grid-cols-2 gap-1.5; }
+  .definition-list > div { @apply grid border border-rule bg-[#fffaf2] px-2 py-1.5; }
+  .definition-list b { @apply font-display text-[11px]; }
+  .definition-list small { @apply mt-1 font-sans text-[9px] leading-relaxed font-normal text-muted-ink; }
+  .formula-list { @apply grid gap-1.5; }
+  .formula-list div { @apply grid grid-cols-[60px_1fr] gap-2 border-t border-[#e2dbcf] pt-1.5 text-[10px]; }
+  .formula-list span { @apply text-[#5f594f]; }
+  .resolution-modal { @apply max-w-[470px]; }
+  .effect-options { @apply grid gap-2 px-5 py-2; }
+  .effect-options button { @apply flex cursor-pointer items-center justify-between border border-[#bfb3a1] bg-[#fffdf8] px-4 py-3 text-left text-xs transition-colors hover:border-cinnabar hover:bg-[#f3e8dc]; }
+  .effect-options span { @apply text-cinnabar; }
+  .private-result { @apply px-6 pb-6 text-center; }
+  .private-result header { @apply -mx-6 mb-4 text-left; }
+  .privacy-mark { @apply mx-auto mb-4 w-fit rounded-full bg-[#25302d] px-3 py-1 text-[9px] tracking-widest text-[#f3eadb]; }
+  .private-result p { @apply text-xs text-muted-ink; }
+  .private-result strong { @apply my-5 block font-display text-2xl; }
+  .private-result strong.yes { @apply text-[#46704d]; }
+  .private-result strong.no { @apply text-cinnabar; }
+}
+
+@media (max-width: 1000px) {
+  .workspace { @apply grid-cols-[190px_minmax(430px,1fr)]; }
+  .right-column { @apply col-span-full grid-cols-2; }
+  .scorebar { @apply px-[15px]; }
+  .resources { @apply hidden!; }
+}
+
+@media (max-width: 720px) {
+  .topbar { @apply h-auto flex-wrap gap-2.5 px-3.5 py-3; }
+  .turn-pill { @apply order-3 w-full justify-center; }
+  .header-actions button { @apply text-[10px]; }
+  .workspace { @apply flex flex-col px-2.5; }
+  .board-area { @apply order-1 w-full; }
+  .laws-panel { @apply order-2 min-h-0 w-full; }
+  .right-column { @apply order-3 grid w-full; }
+  .law-list { @apply min-h-0; }
+  .scorebar { @apply grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]; }
+  .player-card { @apply gap-1.5 px-1 py-2; }
+  .player-card > div:nth-child(2) { @apply whitespace-nowrap; }
+  .player-card strong { @apply text-xs; }
+  .avatar { @apply size-8 shrink-0 text-xs; }
+  .player-card .resources { @apply hidden!; }
+  .score-center { @apply gap-[7px]; }
+  .score-center i { @apply hidden; }
+  .board { @apply border-4; }
+  .form-grid { @apply grid-cols-1; }
+  .example-grid { @apply grid-cols-1; }
+  .winner > div { @apply mx-3 px-5 py-7; }
+  .definition-list { @apply grid-cols-2; }
+}
