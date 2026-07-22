@@ -38,9 +38,9 @@ export default function Game() {
   }
   function restart(){setBoard(emptyBoard());setTurn("black");setSecrets([]);setRevealed([]);setUsed({black:false,white:false});setWinner(null);setExtra(false);setLast(null);setHistory(["棋局开始 · 玄方先行"]);setModal(null);}
 
-  return <main>
+  return <main className="screen-game">
     <header><div className="brand"><span className="seal">律</span><div><h1>暗律五子</h1><p>CASTLAW · FIVE IN SHADOW</p></div></div><button className="ghost" onClick={restart}>重新开局</button></header>
-    <section className="game-shell">
+    <section className="game-shell fit-shell">
       <aside className="left-panel panel">
         <p className="eyebrow">当前行棋</p><div className={`turn-stone ${turn}`}/><h2>{winner?winner==="draw"?"和棋":`${label(winner)}胜出`:extra?`${label(turn)} · 额外落子`:label(turn)}</h2>
         <p className="turn-note">{winner?"棋局已经落定":extra?"此子不会触发暗律":"落一子，或制定你的暗律"}</p>
@@ -49,7 +49,7 @@ export default function Game() {
         {["black","white"].map(x=>{const s=x as Stone; const active=secrets.find(q=>q.owner===s); return <div className="law-status" key={s}><i className={s}/><span>{label(s)}</span><b>{active?"暗律生效中":used[s]?"暗律已揭晓":"尚未制定"}</b></div>})}
         <div className="rule-hint"><b>触发次序</b><p>五连优先。普通落子触律后，可立即追加一子。</p></div>
       </aside>
-      <div className="board-wrap">
+      <div className="board-wrap fit-board">
         <div className="board" aria-label="十五乘十五棋盘">{board.map((row,r)=>row.map((cell,c)=><button key={`${r}-${c}`} aria-label={`${String.fromCharCode(65+c)}${15-r}`} onClick={()=>place(r,c)} className={`point ${last?.[0]===r&&last[1]===c?"last":""}`}>{cell&&<span className={`stone ${cell}`}/>}</button>))}</div>
         <div className="coords cols">{"ABCDEFGHIJKLMNO".split("").map(x=><span key={x}>{x}</span>)}</div><div className="coords rows">{Array.from({length:15},(_,i)=><span key={i}>{15-i}</span>)}</div>
       </div>
